@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Contrasto Colori & Font Graziato</title>
+    <!-- Caricamento Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Caricamento Google Fonts: Graziati e Bastoni adatti a lettura/scrittura lunga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body id="app-body" class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-8 selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+    <!-- Contenitore Principale -->
+    <main class="max-w-5xl w-full mx-auto space-y-6 my-auto">
+        
+        <!-- Header App (con sfondo leggermente traslucido per garantire sempre leggibilità su qualsiasi colore di pagina) -->
+        <header class="text-center space-y-2 bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                Anteprima Tipografica & Contrasto Colori
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+                Inserisci due colori in formato <strong>HEX</strong> o <strong>RGB</strong>, invertili al volo e personalizza anche lo sfondo esterno della pagina per valutare l'armonia cromatica complessiva.
+            </p>
+        </header>
+
+        <!-- Pannello di Controllo Colori -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-4">
+                
+                <!-- Input Colore 1 (Sfondo Box) -->
+                <div class="lg:col-span-3 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label for="color1-text" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Sfondo Testo
+                        </label>
+                        <span id="color1-status" class="text-xs font-medium text-emerald-600">Valido</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500 transition-all">
+                        <input 
+                            type="color" 
+                            id="color1-picker" 
+                            value="#fdfbf7" 
+                            aria-label="Selettore visivo colore sfondo testo"
+                            class="w-9 h-9 rounded-lg cursor-pointer border-0 bg-transparent p-0 shrink-0"
+                        >
+                        <input 
+                            type="text" 
+                            id="color1-text" 
+                            value="#fdfbf7" 
+                            placeholder="#fdfbf7"
+                            class="w-full bg-transparent text-slate-800 font-mono text-sm focus:outline-none px-1.5"
+                        >
+                    </div>
+                </div>
+
+                <!-- Pulsante Tema Scuro / Chiaro -->
+                <div class="lg:col-span-2 flex justify-center">
+                    <button 
+                        id="theme-toggle-btn" 
+                        type="button"
+                        title="Passa alla palette Tema scuro"
+                        class="group flex items-center justify-center gap-2 w-full px-3 py-3 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white text-sm font-medium rounded-xl shadow-sm hover:shadow transition-all cursor-pointer"
+                    >
+                        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-amber-300 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span id="theme-btn-label">Tema scuro</span>
+                    </button>
+                </div>
+
+                <!-- Input Colore 2 (Testo) -->
+                <div class="lg:col-span-3 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label for="color2-text" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Colore Testo
+                        </label>
+                        <span id="color2-status" class="text-xs font-medium text-emerald-600">Valido</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500 transition-all">
+                        <input 
+                            type="color" 
+                            id="color2-picker" 
+                            value="#1e293b" 
+                            aria-label="Selettore visivo colore testo"
+                            class="w-9 h-9 rounded-lg cursor-pointer border-0 bg-transparent p-0 shrink-0"
+                        >
+                        <input 
+                            type="text" 
+                            id="color2-text" 
+                            value="#1e293b" 
+                            placeholder="#1e293b"
+                            class="w-full bg-transparent text-slate-800 font-mono text-sm focus:outline-none px-1.5"
+                        >
+                    </div>
+                </div>
+
+                <!-- Divisore visivo su desktop -->
+                <div class="hidden lg:flex lg:col-span-1 justify-center items-center pb-2">
+                    <div class="h-8 w-px bg-slate-200"></div>
+                </div>
+
+                <!-- Input Colore 3 (Sfondo App / Pagina) -->
+                <div class="lg:col-span-3 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label for="color3-text" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Sfondo App
+                        </label>
+                        <span id="color3-status" class="text-xs font-medium text-emerald-600">Valido</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl p-1.5 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500 transition-all">
+                        <input 
+                            type="color" 
+                            id="color3-picker" 
+                            value="#f1f5f9" 
+                            aria-label="Selettore visivo colore sfondo app"
+                            class="w-9 h-9 rounded-lg cursor-pointer border-0 bg-transparent p-0 shrink-0"
+                        >
+                        <input 
+                            type="text" 
+                            id="color3-text" 
+                            value="#f1f5f9" 
+                            placeholder="#f1f5f9"
+                            class="w-full bg-transparent text-slate-800 font-mono text-sm focus:outline-none px-1.5"
+                        >
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Barra Info Extra (Contrasto WCAG, Scelta Font e Dimensione Testo) -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+                <div class="flex items-center gap-3">
+                    <span class="font-medium text-slate-700">Contrasto:</span>
+                    <span id="contrast-ratio" class="font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">
+                        14.12 : 1
+                    </span>
+                    <span id="contrast-badge" class="px-2.5 py-1 rounded-lg font-semibold text-xs bg-emerald-100 text-emerald-800">
+                        AAA Ottimo
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <!-- Selettore Font (Graziati e Bastoni) -->
+                    <div class="flex items-center gap-2">
+                        <label for="font-family-select" class="font-medium text-slate-700">Carattere:</label>
+                        <select 
+                            id="font-family-select" 
+                            class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer font-medium"
+                        >
+                            <optgroup label="Graziati (Serif)">
+                                <option value="'Lora', Georgia, serif" selected>Lora (Default)</option>
+                                <option value="'Merriweather', Georgia, serif">Merriweather</option>
+                                <option value="'Literata', Georgia, serif">Literata</option>
+                                <option value="'EB Garamond', Georgia, serif">EB Garamond</option>
+                                <option value="Georgia, 'Times New Roman', serif">Georgia (Sistema)</option>
+                            </optgroup>
+                            <optgroup label="Bastoni (Sans-serif)">
+                                <option value="'Inter', system-ui, sans-serif">Inter</option>
+                                <option value="'IBM Plex Sans', sans-serif">IBM Plex Sans</option>
+                                <option value="'Source Sans 3', sans-serif">Source Sans 3</option>
+                                <option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</option>
+                                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Controllo Dimensione -->
+                    <div class="flex items-center gap-2.5">
+                        <label for="font-size-slider" class="font-medium text-slate-700">Dimensione:</label>
+                        <input 
+                            type="range" 
+                            id="font-size-slider" 
+                            min="16" 
+                            max="42" 
+                            value="22" 
+                            class="w-24 sm:w-28 accent-indigo-600 cursor-pointer"
+                        >
+                        <span id="font-size-value" class="font-mono w-10 text-right">22px</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Output / Canvas Testo Modificabile -->
+        <section class="relative group">
+            <!-- Etichetta flottante indicativa -->
+            <div class="absolute top-3 right-4 z-10 pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity">
+                <span class="inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2.5 py-1 rounded-full bg-black/10 backdrop-blur-sm" id="edit-hint">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                    </svg>
+                    Clicca per modificare il testo
+                </span>
+            </div>
+
+            <!-- Box Anteprima con Font Selezionabile (Default: Lora) -->
+            <div 
+                id="preview-box" 
+                contenteditable="true" 
+                spellcheck="false"
+                aria-label="Area di testo modificabile"
+                style="background-color: #fdfbf7; color: #1e293b; font-size: 22px; font-family: 'Lora', Georgia, serif;"
+                class="w-full min-h-[320px] sm:min-h-[380px] p-8 sm:p-12 lg:p-16 rounded-2xl shadow-md border border-slate-200/60 leading-relaxed transition-colors duration-300 focus:outline-none focus:ring-4 focus:ring-indigo-500/30"
+            >
+                <h2 class="text-2xl sm:text-4xl font-bold mb-4 tracking-tight">L'arte della tipografia e del contrasto</h2>
+                <p class="mb-4">
+                    In hac habitasse platea dictumst. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Curabitur aliquet quam id dui posuere blandit.
+                </p>
+                <p>
+                    Pellentesque in ipsum id orci porta dapibus. Vivamus suscipit tortor eget felis porttitor volutpat. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Clicca qui per scrivere o incollare il tuo testo personale e testare la leggibilità in tempo reale.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-2">
+            <span class="inline-block text-xs text-slate-600 bg-white/80 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm border border-slate-200/60">
+                Supporta formati HEX (#FFF, #1E293B) e RGB (rgb(255, 255, 255)) • Carattere attivo: <strong id="active-font-label" class="font-semibold text-slate-800">Lora</strong>
+            </span>
+        </footer>
+
+    </main>
+
+    <script>
+        // Riferimenti agli elementi del DOM
+        const appBody = document.getElementById('app-body');
+
+        const color1Picker = document.getElementById('color1-picker');
+        const color1Text = document.getElementById('color1-text');
+        const color1Status = document.getElementById('color1-status');
+
+        const color2Picker = document.getElementById('color2-picker');
+        const color2Text = document.getElementById('color2-text');
+        const color2Status = document.getElementById('color2-status');
+
+        const color3Picker = document.getElementById('color3-picker');
+        const color3Text = document.getElementById('color3-text');
+        const color3Status = document.getElementById('color3-status');
+
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const themeBtnLabel = document.getElementById('theme-btn-label');
+        const themeIconMoon = document.getElementById('theme-icon-moon');
+        const themeIconSun = document.getElementById('theme-icon-sun');
+        const previewBox = document.getElementById('preview-box');
+        const contrastRatioEl = document.getElementById('contrast-ratio');
+        const contrastBadgeEl = document.getElementById('contrast-badge');
+        const fontFamilySelect = document.getElementById('font-family-select');
+        const activeFontLabel = document.getElementById('active-font-label');
+        const fontSizeSlider = document.getElementById('font-size-slider');
+        const fontSizeValue = document.getElementById('font-size-value');
+
+        /**
+         * Converte una stringa colore (HEX o RGB) in un oggetto {r, g, b, hex}
+         * Restituisce null se il formato non è valido.
+         */
+        function parseColor(input) {
+            if (!input) return null;
+            const str = input.trim().toLowerCase();
+
+            // Controllo formato HEX (#RGB o #RRGGBB)
+            const hexMatch = str.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+            if (hexMatch) {
+                let hex = hexMatch[1];
+                if (hex.length === 3) {
+                    hex = hex.split('').map(char => char + char).join('');
+                }
+                const num = parseInt(hex, 16);
+                return {
+                    r: (num >> 16) & 255,
+                    g: (num >> 8) & 255,
+                    b: num & 255,
+                    hex: '#' + hex
+                };
+            }
+
+            // Controllo formato RGB: rgb(r, g, b) o r, g, b
+            const rgbMatch = str.match(/^(?:rgb\s*\(\s*)?(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)?$/);
+            if (rgbMatch) {
+                const r = parseInt(rgbMatch[1], 10);
+                const g = parseInt(rgbMatch[2], 10);
+                const b = parseInt(rgbMatch[3], 10);
+
+                if (r <= 255 && g <= 255 && b <= 255) {
+                    const toHex = (n) => n.toString(16).padStart(2, '0');
+                    return {
+                        r, g, b,
+                        hex: `#${toHex(r)}${toHex(g)}${toHex(b)}`
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        /**
+         * Calcola la luminanza relativa secondo le linee guida WCAG 2.0
+         */
+        function getLuminance(r, g, b) {
+            const [rs, gs, bs] = [r, g, b].map(c => {
+                c = c / 255;
+                return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+        }
+
+        /**
+         * Calcola e aggiorna il badge del rapporto di contrasto WCAG
+         */
+        function updateContrastInfo(rgb1, rgb2) {
+            const lum1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+            const lum2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+            const brightest = Math.max(lum1, lum2);
+            const darkest = Math.min(lum1, lum2);
+            const ratio = (brightest + 0.05) / (darkest + 0.05);
+
+            contrastRatioEl.textContent = `${ratio.toFixed(2)} : 1`;
+
+            if (ratio >= 7) {
+                contrastBadgeEl.textContent = 'AAA Ottimo';
+                contrastBadgeEl.className = 'px-2.5 py-1 rounded-lg font-semibold text-xs bg-emerald-100 text-emerald-800';
+            } else if (ratio >= 4.5) {
+                contrastBadgeEl.textContent = 'AA Buono';
+                contrastBadgeEl.className = 'px-2.5 py-1 rounded-lg font-semibold text-xs bg-amber-100 text-amber-800';
+            } else {
+                contrastBadgeEl.textContent = 'Contrasto Basso';
+                contrastBadgeEl.className = 'px-2.5 py-1 rounded-lg font-semibold text-xs bg-rose-100 text-rose-800';
+            }
+        }
+
+        // Stato corrente dei colori
+        let currentBg = parseColor('#fdfbf7');
+        let currentText = parseColor('#1e293b');
+        let currentAppBg = parseColor('#f1f5f9');
+
+        /**
+         * Applica i colori all'area di anteprima, allo sfondo dell'app e aggiorna il contrasto
+         */
+        function renderColors() {
+            if (currentBg) {
+                previewBox.style.backgroundColor = currentBg.hex;
+                color1Picker.value = currentBg.hex;
+            }
+            if (currentText) {
+                previewBox.style.color = currentText.hex;
+                color2Picker.value = currentText.hex;
+            }
+            if (currentAppBg) {
+                appBody.style.backgroundColor = currentAppBg.hex;
+                color3Picker.value = currentAppBg.hex;
+            }
+            if (currentBg && currentText) {
+                updateContrastInfo(currentBg, currentText);
+            }
+        }
+
+        // Gestione input testuale Colore 1 (Sfondo Box)
+        color1Text.addEventListener('input', (e) => {
+            const parsed = parseColor(e.target.value);
+            if (parsed) {
+                currentBg = parsed;
+                color1Status.textContent = 'Valido';
+                color1Status.className = 'text-xs font-medium text-emerald-600';
+                renderColors();
+            } else {
+                color1Status.textContent = 'Non valido';
+                color1Status.className = 'text-xs font-medium text-rose-500';
+            }
+        });
+
+        // Gestione input testuale Colore 2 (Testo)
+        color2Text.addEventListener('input', (e) => {
+            const parsed = parseColor(e.target.value);
+            if (parsed) {
+                currentText = parsed;
+                color2Status.textContent = 'Valido';
+                color2Status.className = 'text-xs font-medium text-emerald-600';
+                renderColors();
+            } else {
+                color2Status.textContent = 'Non valido';
+                color2Status.className = 'text-xs font-medium text-rose-500';
+            }
+        });
+
+        // Gestione input testuale Colore 3 (Sfondo App)
+        color3Text.addEventListener('input', (e) => {
+            const parsed = parseColor(e.target.value);
+            if (parsed) {
+                currentAppBg = parsed;
+                color3Status.textContent = 'Valido';
+                color3Status.className = 'text-xs font-medium text-emerald-600';
+                renderColors();
+            } else {
+                color3Status.textContent = 'Non valido';
+                color3Status.className = 'text-xs font-medium text-rose-500';
+            }
+        });
+
+        // Sincronizzazione selettore colore visivo -> input testuale
+        color1Picker.addEventListener('input', (e) => {
+            color1Text.value = e.target.value;
+            color1Text.dispatchEvent(new Event('input'));
+        });
+
+        color2Picker.addEventListener('input', (e) => {
+            color2Text.value = e.target.value;
+            color2Text.dispatchEvent(new Event('input'));
+        });
+
+        color3Picker.addEventListener('input', (e) => {
+            color3Text.value = e.target.value;
+            color3Text.dispatchEvent(new Event('input'));
+        });
+
+        // Gestione Tema Scuro / Tema Chiaro predefiniti
+        let isDarkTheme = false;
+
+        const lightPalette = {
+            boxBg: '#fdfbf7',
+            text: '#1e293b',
+            appBg: '#f1f5f9'
+        };
+
+        const darkPalette = {
+            boxBg: '#1e293b',
+            text: '#f1f5f9',
+            appBg: '#0f172a'
+        };
+
+        themeToggleBtn.addEventListener('click', () => {
+            isDarkTheme = !isDarkTheme;
+            const palette = isDarkTheme ? darkPalette : lightPalette;
+
+            // Aggiorna i campi testuali e scatena la validazione/renderizzazione
+            color1Text.value = palette.boxBg;
+            color2Text.value = palette.text;
+            color3Text.value = palette.appBg;
+
+            color1Text.dispatchEvent(new Event('input'));
+            color2Text.dispatchEvent(new Event('input'));
+            color3Text.dispatchEvent(new Event('input'));
+
+            // Aggiorna etichetta e icona del pulsante
+            if (isDarkTheme) {
+                themeBtnLabel.textContent = 'Tema chiaro';
+                themeToggleBtn.title = 'Torna alla palette Tema chiaro';
+                themeIconMoon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+            } else {
+                themeBtnLabel.textContent = 'Tema scuro';
+                themeToggleBtn.title = 'Passa alla palette Tema scuro';
+                themeIconSun.classList.add('hidden');
+                themeIconMoon.classList.remove('hidden');
+            }
+        });
+
+        // Controllo cambio famiglia font
+        fontFamilySelect.addEventListener('change', (e) => {
+            previewBox.style.fontFamily = e.target.value;
+            const selectedText = e.target.options[e.target.selectedIndex].text.replace(' (Default)', '').replace(' (Sistema)', '');
+            activeFontLabel.textContent = selectedText;
+        });
+
+        // Controllo dimensione font
+        fontSizeSlider.addEventListener('input', (e) => {
+            const size = e.target.value;
+            previewBox.style.fontSize = `${size}px`;
+            fontSizeValue.textContent = `${size}px`;
+        });
+
+        // Inizializzazione
+        renderColors();
+    </script>
+</body>
+</html>
